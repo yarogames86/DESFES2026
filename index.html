@@ -191,7 +191,7 @@
       const raw = params.get("text") ?? params.get("message") ?? params.get("q");
       const rawName = params.get("name") ?? params.get("author");
       const message = raw && raw.trim()
-        ? raw.trim().replace(/\\n/g, "\n")
+        ? raw.trim().replace(/\\n|\/n/g, "\n")
         : "ここにあなたのメッセージが表示されます";
       const name = rawName && rawName.trim() ? rawName.trim() : "";
       document.getElementById("messageText").textContent = message;
